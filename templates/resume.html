@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Screening System</title>
+  <style>
+    /* ===== GLOBAL STYLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #ffffff;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2 {
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #0077b6, #0096c7);
+      color: #fff;
+      width: 100%;
+      max-width: 900px;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      margin-bottom: 40px;
+      animation: fadeInDown 1.2s ease;
+      transition: transform 0.3s ease;
+    }
+
+    .header:hover {
+      transform: scale(1.02);
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .header p {
+      color: #e3f2fd;
+      margin-bottom: 10px;
+    }
+
+    .header ul {
+      text-align: left;
+      list-style: none;
+      padding: 10px 0 0 0;
+    }
+
+    .header ul li::before {
+      content: "✨ ";
+      color: #ffffff;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      background: linear-gradient(135deg, #0096c7, #48cae4);
+      color: #fff;
+      padding: 35px 30px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 600px;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    /* ===== FORM ===== */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      align-items: center;
+      text-align: center;
+    }
+
+    input[type="file"] {
+      border: 2px dashed #fff;
+      color: #fff;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    input[type="file"]:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: scale(1.02);
+    }
+
+    input[type="submit"] {
+      padding: 12px 30px;
+      background: #023e8a;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 15px rgba(2, 62, 138, 0.3);
+    }
+
+    input[type="submit"]:hover {
+      transform: translateY(-3px);
+      background-color: #0077b6;
+      box-shadow: 0 6px 25px rgba(0, 119, 182, 0.4);
+    }
+
+    /* ===== RESULT SECTION ===== */
+    .result {
+      margin-top: 30px;
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+      color: #fff;
+    }
+
+    .result h3 {
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .result p {
+      margin-bottom: 6px;
+    }
+
+    ul.list-unstyled {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+    }
+
+    ul.list-unstyled li {
+      background: rgba(255, 255, 255, 0.15);
+      margin: 6px 0;
+      padding: 8px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    ul.list-unstyled li:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.03);
+    }
+
+    /* ===== ALERT MESSAGES ===== */
+    .message {
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 500;
+      text-align: center;
+      color: #fff;
+      animation: fadeIn 1s ease;
+    }
+
+    .message.success {
+      background: linear-gradient(90deg, #4caf50, #81c784);
+    }
+
+    .message.error {
+      background: linear-gradient(90deg, #e53935, #ef5350);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .header {
+        padding: 25px 15px;
+      }
+
+      .container {
+        padding: 25px 20px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      input[type="submit"] {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header h1 {
+        font-size: 1.3rem;
+      }
+
+      body {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>🤖 AI Resume Screening System</h1>
+    <p>Upload your resume and let AI do the work! This system provides:</p>
+    <ul>
+      <li>Intelligent Resume Categorization</li>
+      <li>Smart Job Role Recommendations</li>
+      <li>Automatic Resume Parsing</li>
+    </ul>
+  </div>
+
+  <div class="container">
+
+    <h2>📤 Upload Your Resume</h2>
+
+    <form action="/pred" method="POST" enctype="multipart/form-data">
+      <input type="file" name="resume" accept=".pdf,.txt,.doc,.docx" required />
+      <input type="submit" value="Analyze Resume" />
+    </form>
+
+    {% if message %}
+    <div class="message {% if message_type %}{{ message_type }}{% else %}error{% endif %}">
+      {{ message }}
+    </div>
+    {% endif %}
+
+  </div>
+
+
+  {% if predicted_category %}
+
+  <div class="container">
+
+    <div class="result">
+
+      <h3>AI Results</h3>
+
+      <p><strong>🧠 Category:</strong> {{ predicted_category }}</p>
+      <p><strong>💼 Recommended Job:</strong> {{ recommended_job }}</p>
+
+      <!-- QUIZ BUTTON -->
+      <form action="/quiz" method="POST" style="margin-top:15px;">
+        <input type="hidden" name="category" value="{{ predicted_category }}">
+        <input type="submit" value="Take Skill Quiz">
+      </form>
+
+      <hr style="margin:20px 0; border-color: rgba(255,255,255,0.3);">
+
+      <h3>📋 Extracted Information</h3>
+
+      <p><strong>👤 Name:</strong> {{ name }}</p>
+      <p><strong>📞 Phone:</strong> {{ phone }}</p>
+      <p><strong>📧 Email:</strong> {{ email }}</p>
+
+
+      {% if extracted_skills %}
+
+      <h3>🧩 Skills</h3>
+
+      <ul class="list-unstyled">
+        {% for skill in extracted_skills %}
+        <li>{{ skill }}</li>
+        {% endfor %}
+      </ul>
+
+      {% else %}
+
+      <p>No skills found...</p>
+
+      {% endif %}
+
+
+      {% if extracted_education %}
+
+      <h3>🎓 Education</h3>
+
+      <ul class="list-unstyled">
+        {% for edu in extracted_education %}
+        <li>{{ edu }}</li>
+        {% endfor %}
+      </ul>
+
+      {% else %}
+
+      <p>No education details found...</p>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+
+  {% endif %}
+
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Quiz Analysis</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f8;
+text-align:center;
+}
+
+.container{
+width:700px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+margin-top:50px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+ul{
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🎯 Your Score: {{score}} / 5</h2>
+
+<canvas id="chart"></canvas>
+
+<h3>📚 Recommended Courses</h3>
+
+<ul>
+
+{% for c in courses %}
+<li>{{c}}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+
+const labels = {{ topic_scores.keys() | list | safe }};
+const data = {{ topic_scores.values() | list | safe }};
+
+new Chart(document.getElementById("chart"), {
+
+type: 'bar',
+
+data: {
+labels: labels,
+datasets: [{
+label: 'Skill Performance',
+data: data,
+backgroundColor: '#0077b6'
+}]
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

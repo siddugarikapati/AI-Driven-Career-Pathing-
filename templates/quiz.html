@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Skill Quiz</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#0077b6,#00b4d8);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.quiz-container{
+background:white;
+padding:40px;
+width:700px;
+border-radius:10px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.question{
+margin-bottom:25px;
+}
+
+.options label{
+display:block;
+padding:10px;
+background:#f4f4f4;
+border-radius:6px;
+margin-bottom:8px;
+cursor:pointer;
+}
+
+.options input{
+margin-right:10px;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:12px;
+background:#0077b6;
+color:white;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#023e8a;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<h2>🧠 Skill Assessment Quiz</h2>
+
+<form action="/submit_quiz" method="POST">
+
+{% for q in questions %}
+
+{% set q_index = loop.index %}
+
+<div class="question">
+
+<p><strong>{{ q.question }}</strong></p>
+
+<div class="options">
+
+{% for option in q.options %}
+
+<label>
+<input type="radio" name="q{{q_index}}" value="{{option}}" required>
+{{option}}
+</label>
+
+{% endfor %}
+
+</div>
+
+<input type="hidden" name="ans{{q_index}}" value="{{q.answer}}">
+<input type="hidden" name="topic{{q_index}}" value="{{q.topic}}">
+
+</div>
+
+<hr>
+
+{% endfor %}
+
+<input type="hidden" name="category" value="{{category}}">
+
+<button type="submit">Submit Quiz</button>
+
+</form>
+
+</div>
+
+</body>
+
+</html>
